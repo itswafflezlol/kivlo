@@ -1,21 +1,21 @@
-# Project: Clipper Tool
+# Project: Kivlo (Roblox-style story video maker)
 
-A monthly-subscription web app for clippers: people who cut
-short vertical clips from streamers' long-form content.
+Monthly-subscription web app. Users paste or generate a story, Kivlo renders a
+blocky-avatar vertical video, saves it to Finished, then schedules and posts it.
 
 ## Read first
-- docs/PLAN.md (scope, stack, architecture, build plan)
-- docs/BRANDING.md (name, colors, type, voice)
-- docs/DESIGN_PREFERENCES.md (founder likes and dislikes, read before any design work)
-- docs/TECH_STACK.md (services, MCP servers, external APIs)
-- docs/PRD.md and docs/DECISIONS.md once they exist
+- docs/STATUS.md (where we are, what is next)
+- docs/PRD.md and docs/DECISIONS.md
+- docs/BRANDING.md and docs/DESIGN_PREFERENCES.md before any UI work
+- docs/RENDER_ENGINE.md before touching the worker (written in Phase 1)
+- docs/ARCHITECTURE.md before touching api or worker
 
 ## Rules
-- Ask me questions before building anything non-trivial.
-- Do not write code until docs/PRD.md is approved.
-- The app never hosts campaigns, holds funds, or pays anyone out.
-  Campaign discovery (finding campaigns on other platforms) is a later phase.
-- Save every plan, spec, or decision as a .md file in docs/.
-  PRD goes in docs/PRD.md, the screen list in docs/SCREENS.md.
-- When we decide something, add a dated line to docs/DECISIONS.md.
-- Keep each reply short. Tell me what you changed and what you need from me.
+- Ask me questions before building anything non-trivial (max 5, with defaults).
+- No app code until docs/PRD.md v2 is approved.
+- No marketplace. No campaigns. Never host funds or pay anyone out.
+- Never generate assets. Use founder-supplied clips and logos only.
+- No Roblox meshes, clothing, catalog items or logos. "Roblox" only descriptively.
+- Save plans/specs/decisions in docs/. Add a dated line to docs/DECISIONS.md for each decision.
+- One phase per session. Update docs/STATUS.md at the end.
+- Keep replies short: what changed, what you need from me.

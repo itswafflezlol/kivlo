@@ -56,3 +56,25 @@ Format: `YYYY-MM-DD: decision. Why.`
 - 2026-11-23: Google/Apple sign-in IDs live in GitHub Actions secrets (write-only), not variables or chat.
 - 2026-05-21: Branding hard rules added: no generic/default scrollbars, optical alignment for all icons/buttons, subtle page/editor transitions.
 - 2026-11-23: Editor: CapCut-style direct manipulation, resize-only panels, adjustments only (no effects). Inline editing only — no browser dialogs; custom thin scrollbars app-wide; View Transitions for editor enter/exit.
+- 2026-12-06: Product pivots from stream clips to Roblox-style story videos. Core loop: paste or AI-generate story -> render -> Finished -> schedule with AI Write -> post.
+- 2026-12-06: No avatar marketplace. Avatar editor only; avatars are free. Credits are for renders and AI features only.
+- 2026-12-06: Blender removed from the plan. Leading replacement: Three.js in headless Chromium (software GL) driven by the Python worker, piped to FFmpeg, behind a RenderEngine interface. Decision confirmed only after the Phase 1 spike.
+- 2026-12-06: Plans set to Free / Solo $7.99 (250) / Team $19.99 (700) / Business $49.99 (2,000) / Agency $99.99 (4,500). Replaces Pro/Creator/Agency $12/$25/$50 and the 20-minute-source credit definition.
+- 2026-12-06: Link import (YouTube/Twitch/Kick), highlight detection, face tracking and campaign discovery removed from scope.
+- 2026-12-06: Old streamer demo clips (Kai Cenat, Fanum, GTA 6) to be replaced by founder-supplied Roblox-style clips via a manifest and `<DemoClip />`.
+- 2026-12-06: Content moderation added for story input and AI output.
+- 2026-12-06: Roblox named only descriptively with a non-affiliation footer line; lawyer review before launch.
+- 2026-12-07: Old maker found at `roblox/town-story-engine-main` (MIT). Reuse its plan format (beats, word-anchored actions, shots), animation list, staging rules, sample scripts and audio flow. Do not reuse `rbx/`, `blender/` or catalog accessory IDs: they pull real Roblox meshes and clothing, which a paid product can't ship.
+- 2026-12-07: Default TTS is Kokoro self-hosted (no per-character cost). edge-tts is out (unofficial endpoint). A paid TTS API at the high end would lose money on every plan at full use (BUDGET.md section 4).
+- 2026-12-07: Render capacity, not cash, is the scaling limit (about 31k credits per worker per month at target speed). Paid plans get queue priority; Free capped at 30 s videos (default).
+- 2026-12-07: v1 PLAN, PRD, SCREENS, BUDGET moved to docs/archive/. New v2 drafts written; PRD v2 waits for founder approval.
+- 2026-12-07: No fixed launch date. Launch when L1 is solid, even if that is 2027. Founder's call; replaces the "before 2027" target.
+- 2026-12-07: Brand spelling is Kivlo. The "Kilvo" logo file needs a corrected version from the founder.
+- 2026-12-07: Yearly plans about 20% off ($6.39 / $15.99 / $39.99 / $79.99 per month) and 4 starter avatars built in code, approved.
+- 2026-12-07: Old maker confirmed as `roblox/town-story-engine-main`; its 3 scripts are the parser/template samples.
+- 2026-12-07: Free plan kept but smaller: 15 credits/month (default amount; two 30 s videos), watermark, no card, 30 s max. Founder rejected 30 credits.
+- 2026-12-07: Founder supplies music/background files. First file: `assets/music_temporex_loop.wav` from the old maker (TEMPOREX "Numbers" instrumental, 3:04). License not documented; it can't ship in a paid product until the founder shows a license that allows use in generated videos. SFX library in the old maker (Kenney CC0 + BigSoundBank royalty-free) is usable inside rendered videos; raw files never offered for download.
+- 2026-12-07: PRD v2 approved by founder. Free plan 15 credits approved. Tagline "Paste a story. Get a video." approved (founder: "approve everything").
+- 2026-12-07: TEMPOREX "Numbers" stays out of the product. Checked: it is a commercial release (℗ 2017 NBI, about 166M Spotify plays), not copyright free; giving credit is not a license. Launch videos use narration + SFX only until owned or properly licensed music exists.
+- 2026-12-08: Render engine confirmed: Three.js + headless Chromium (SwiftShader software GL) + WebCodecs H.264 -> FFmpeg mux, replacing Blender permanently. Spike: 20.4 s video in ~130 s (~6.4 s per video-second, ~0.5 GB RSS) on the dev PC; VPS numbers still to be measured in Phase 2. PNG-frame path rejected (8.0 s/vs, 1.5 GB). Details in docs/RENDER_ENGINE.md.
+- 2026-12-08: Story plan schema lives in src/shared/storyPlan.ts (Zod); port of the old maker's beats/place/do/words/shots format.

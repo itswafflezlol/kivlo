@@ -1,177 +1,180 @@
-# Kivlo PRD (v1)
+# Kivlo PRD (v2: Roblox-style story videos)
 
-Status: **Approved by founder 2026-11-22.** Last updated 2026-11-22.
-Sources: `docs/PLAN.md`, `docs/BRANDING.md`, `docs/BUDGET.md`, `docs/DECISIONS.md`, `docs/research/`.
+Status: **Approved by founder 2026-12-07.** Written 2026-12-07.
+Replaces v1 (stream clips), archived at `docs/archive/PRD_v1_clips.md`.
+Sources: the pivot brief (2026-12-06), v1 docs, and the founder's existing maker `roblox/town-story-engine-main`.
 
-Items marked **(default)** are calls I made where the founder hasn't answered yet. Change any of them before approving.
+Items marked **(default)** are my calls until the founder answers. Change any of them before approving.
 
 ## 1. What Kivlo is
 
-A monthly-subscription web app for clippers. Paste a YouTube or Twitch link, and Kivlo finds the best moments, crops them to vertical, and adds captions. Fix anything in **KivloWorkspace**, the built-in editor, then download the clips or schedule them with AI-written hooks, titles and hashtags.
+An AI story video maker for short vertical video. Paste a story (for example the viral "In this town..." format) or let AI write one. Kivlo turns it into a finished 9:16 video with blocky avatars, an AI narrator, word-by-word captions and background music. The video lands in **Finished**. One click schedules it, AI writes the title, caption and hashtags, and Kivlo reminds you to post (or posts for you once each platform approves us).
 
-Kivlo never hosts campaigns, holds funds, or pays anyone out.
+Kivlo never hosts campaigns, holds funds, or pays anyone out. No marketplace.
 
 ## 2. Users
 
-**Primary: the solo clipper.** Cuts short vertical clips from streamers' long-form content and posts them on their own TikTok, YouTube Shorts, Instagram Reels and X accounts. Posts on all four platforms. Often new to clipping (the founder has been clipping for about a month). Tests AI clipping tools.
+**Primary: the solo short-form creator** who posts on TikTok, YouTube Shorts, Instagram Reels and X, and wants a steady stream of story videos without animating anything. The founder is user one (he already makes "In this town" videos with his own local tool).
 
-**Secondary: small clipping teams and agencies.** Same work at higher volume, several social accounts.
+**Secondary: small teams and faceless-channel operators** running several accounts at higher volume.
 
-**Where the first users come from:** the founder's Discord, TikTok and Instagram followers.
-
-**Not the user:** streamers, brands, or campaign operators.
+**Audience note:** the viewers and many creators in this niche are young. Safety (section 5.9) is a launch requirement, not a nice-to-have.
 
 ## 3. Problems
 
-From the founder's answers (1 clipper so far; the Discord survey in `docs/research/discord-survey.md` will add more):
+1. **Making one story video takes hours:** writing, voicing, staging characters, cutting, captioning.
+2. **Local tools need a strong computer** and setup (Blender, Python, FFmpeg). The founder's own tool renders a 60 s video in 5 to 30 minutes on a home PC.
+3. **Posting stress:** titles, captions and hashtags for every video, and knowing when to post.
+4. **Consistency:** keeping the same main character, voice and caption style across a series.
 
-1. **Burnout from repeating the same edits** on every clip.
-2. **Low-quality output:** blurry exports, bad crops, bad captions.
-3. **Posting stress:** not knowing when to post, and having to write hooks, titles and hashtags for every clip.
-4. **Finding moments takes too long** in hours of stream footage.
+## 4. Why Kivlo
 
-## 4. Why Kivlo over Ssemble and others
+1. **Paste a story, get a video.** No 3D program, no install, works on a Chromebook.
+2. **Made for the "In this town" format**, which the founder already makes and studies (`my-notes/what-works.md`).
+3. **Your own main character** across every video.
+4. **Finished → Schedule in one click**, with AI Write for the text.
+5. **Free plan, no card.** Cheap entry plan ($7.99).
 
-Ssemble (3.4M users) sells the same core loop at the same price points the founder first proposed. Kivlo needs its own reasons to switch:
+## 5. Launch features (Tier L1)
 
-1. **Free plan, no card.** Ssemble shows no free plan. Kivlo gives 3 credits a month to start.
-2. **Cheaper monthly plans:** $12 / $25 / $50 against Ssemble's $15 / $30 / $60.
-3. **KivloWorkspace:** a real editor to fix any clip, not just regenerate it.
-4. **Presets:** save your caption style, crop layout and edits once, and apply them to every clip. Targets problem 1 directly.
-5. **Calm, simple design.** No clutter.
+No fixed date: launch when L1 is solid (founder, 2026-12-07). Tier L2 items are listed in section 7.
 
-## 5. MVP features (launch before 2027)
+### 5.1 New Story
+- Tabs: **Paste** (any story text, used word for word) and **Generate** (topic, genre or vibe; AI writes it in the "In this town" style).
+- Fields: length (15 / 30 / 60 / 90 s, capped by plan), main character, narrator voice, caption style, background/music, preset.
+- Shows the credit cost before confirming: "This uses 12 credits. You have 238."
+- Main action: **Make Video**.
+- States: checking, blocked by moderation (no charge), not enough credits (upgrade modal), generating, rendering, failed (retry, credits returned).
 
-### 5.1 Import
-- Paste a **YouTube** or **Twitch VOD** link, or **upload a file** (MP4, MOV, WEBM).
-- Link import only accepts **public, non-membership, non-age-restricted** videos. Anything that needs a login, payment or special access is rejected with a clear message.
-- "I have the rights to this content" checkbox on every import.
-- **Kick:** supported only if downloads prove reliable in testing **(default)**.
-- Credits are checked before the job starts: ceil(minutes / 20). If the user doesn't have enough, the import is blocked and an upgrade prompt shows.
+### 5.2 Pipeline (what happens after Make Video)
+`story → safety check → scene plan (LLM) → casting + animations → voiceover (TTS) → word timings → 3D render → music mix → encode → R2 → Finished`
+- The scene plan is strict JSON validated by a shared Zod schema. It reuses the proven shape of the founder's maker: beats, one line of text per beat, set, character placement, actions anchored to words ("at word 5"), camera shots. Invalid LLM output is repaired or retried, never trusted raw.
+- Output: 1080x1920, 30 fps, H.264, AAC, MP4. Same plan + seed = same video.
+- Progress steps the user sees: Writing, Voicing, Building scenes, Rendering, Encoding. The user can leave; a notification arrives when it's done.
 
-### 5.2 Find highlights
-- Word-level transcript (Deepgram Nova-3).
-- AI suggests the **top moments**. Each one has a score (0–100), a one-line reason, and a start/end snapped to word boundaries. Clip lengths vary (about 15–90 seconds).
-- Score colors follow BRANDING.md: high in lime, medium in Heat, low in Slate, and the number is always shown.
+### 5.3 Finished (replaces Library)
+- `/app/finished`: every video with thumbnail, title, length, date, status (rendering, ready, scheduled, posted, failed).
+- Actions: **Schedule**, Edit, Download, Rename, Delete (inline confirm + undo), Re-render.
+- **Schedule** opens `/app/calendar?video=<id>` with the panel open and that video preselected. Works on refresh.
+- Search, filters (status, date, posted or not). Empty: "No videos yet. Make your first story."
+- `/app/library` redirects to `/app/finished`.
 
-### 5.3 Auto-edit
-Every suggested moment becomes a ready clip:
-- **9:16 crop** with face tracking that keeps the speaker centered.
-- **Facecam + gameplay** split layout for gaming streams.
-- **Animated word-by-word captions** (3–5 styles at launch).
-- 1080x1920 MP4.
+### 5.4 Calendar, scheduling, AI Write
+- Week and month views, drag to move, light suggested times (generic at launch).
+- Scheduling panel: platforms (connected ones enabled, others disabled with a Connect link), date and time with time zone, title, caption, hashtags per platform.
+- **AI Write:** a small sparkle button inside the text fields. Fills title, caption and hashtags from the story. Loading state, edit, regenerate. Never overwrites typed text without an inline confirm. Costs 1 credit (shown on hover). Manual writing always works.
+- At the scheduled time: reminder email (Resend) and browser notification with the video and caption ready to copy. One-tap download + copy.
+- Statuses: scheduled, reminder sent, posted, auto-posted, failed (reason + Retry now).
 
-### 5.4 KivloWorkspace (editor)
-- Trim the start and end, and extend into the source video.
-- Switch the crop layout (face tracking, split, manual position).
-- Edit caption words, style, size and position.
-- **Presets:** save caption style + layout + settings, and set one as the default for new clips.
-- The editor is always dark (BRANDING.md).
+### 5.5 Avatars (L1 = basic picker)
+- 4 free starter avatars built in code (founder approved).
+- Pick a Main Character and set skin, hair, shirt and pants colors. Saved as JSON (shared Zod schema).
+- The preview and the renderer load the same config and the same code, so what you see is what renders.
+- All avatar parts are our own procedural geometry and textures. **No Roblox meshes, clothing, catalog items or logos** (see section 10, risk 2).
 
-### 5.5 Post prep and scheduling
-- AI writes a hook, title, description and hashtags for each clip, per platform. One click regenerates them, and every field can be edited.
-- **Suggested posting times** per platform. Generic best times at launch; personalized times later.
-- **Calendar:** schedule clips per platform. At the scheduled time the user gets an email or browser reminder, then downloads the clip and copies the caption in one tap.
-- **Auto-posting** through **official platform APIs only**, turned on one platform at a time as each approval arrives. Apply to all four in week 1. Expected order: YouTube first, then X, Instagram, TikTok **(default)**.
+### 5.6 KivloWorkspace (L1 = light edits)
+- Keeps the current shell: always dark, resize-only panels, adjustments only, inline editing, visible Exit.
+- L1: trim, caption style/size/position/words, music choice and volume. Export re-renders (50% of the render cost).
 
-### 5.6 Library and export
-- All projects and clips in one place, searchable.
-- Download MP4. Free plan exports carry a "Kivlo" watermark (bottom-right, 20% opacity).
-- The full source video is deleted **48 hours** after import; clips and transcripts are kept **(default)**.
+### 5.7 Presets
+- Caption style + voice + music + layout. Set one as default for new stories.
 
-### 5.7 Accounts and billing
-- Sign up with Google or email.
-- Plans (see section 6), monthly and yearly, through Stripe: card, Apple Pay, Google Pay. Stripe Tax on.
-- Credit balance and usage bar at the top of the dashboard. Upgrade prompt when fewer than 5 credits are left, and after a Free user's 2nd and 3rd credits.
-- Prorated upgrades. Downgrades take effect at the end of the billing cycle.
-- Failed payment: 3-day grace, then downgrade to Free, then suspended 7 days later.
-- Billing history and invoices. Soft cancel ("You'll keep access until [date]").
+### 5.8 Accounts and billing
+- Sign up with Google or email (Apple when the Developer account exists). Real Supabase sessions before any paid launch.
+- Plans in section 6, Stripe Billing (card, Apple Pay, Google Pay), Stripe Tax on, webhooks are the source of truth.
+- Credit balance always in the header. Upgrade prompt under 5 credits and on a Free user's 2nd and 3rd render.
+- Prorated upgrades, downgrades at cycle end. Failed payment: 3-day grace, then Free, then suspended 7 days later. Soft cancel.
 - The Stripe account is owned by the founder's mom (legal guardian).
 
-### 5.8 Landing page and pricing page
-- Colors from BRANDING.md, no images, a product UI mock in the hero, "Start Free" CTA, minimal animation (`docs/DESIGN_PREFERENCES.md`).
-- Pricing with a monthly/yearly toggle.
+### 5.9 Safety and legal
+- Moderation on pasted stories and on all AI output. Blocked: sexual content, anything sexualizing minors, graphic violence, self-harm instructions, hate, real-person defamation. Clear message, no credits charged, attempt logged for review.
+- Terms: users own responsibility for the stories and media they submit and post.
+- DMCA agent registered **before Jan 5, 2027** ($6, then $25). Takedowns answered within 24 hours. Repeat-infringer policy. Admin takedown queue.
+- "Roblox" used only descriptively ("Roblox-style story videos"), never in the name or logo. Footer: "Kivlo is not affiliated with or endorsed by Roblox Corporation." Lawyer review before public launch.
+- Music and background media: founder-owned or licensed only, with a license note per file in the manifest.
+- Admin pause switches for rendering and AI generation.
 
-### 5.9 Legal and safety
-- Terms of service: users are solely responsible for rights to the content they submit.
-- DMCA agent registered **before Jan 5, 2027** ($6, rising to $25). Takedown requests handled within 24 hours. Repeat-infringer policy.
-- Never marketed as a downloader.
-- **Kill switch:** one setting turns off link import and falls back to file uploads only.
-- Privacy policy. OAuth tokens stored encrypted, with only the scopes we need.
+### 5.10 Site
+- Landing, pricing, auth and legal pages keep their layout and effects. All copy rewritten for story videos (section 8 of the brief, and `docs/BRANDING.md`).
+- Old streamer clips (Kai Cenat, Fanum, GTA 6 footage) removed, replaced by founder-supplied story clips through one manifest and a `<DemoClip />` component.
 
 ## 6. Pricing
 
-1 credit = up to 20 minutes of source video. Credits reset each billing cycle and don't roll over.
+All numbers live in one shared config file. Credits reset each cycle and don't roll over.
 
-| Plan | Monthly | Yearly (per month) | Credits/mo | Watermark | Social accounts | Seats |
+| Plan | Monthly | Yearly (per mo, about 20% off, approved) | Credits/mo | Max video length | Social accounts | Seats |
 |---|---|---|---|---|---|---|
-| Free | $0 | - | 3 | Yes | 0 (download only) | 1 |
-| Pro | **$12** | **$8** ($96/yr) | 30 | No | 1 | 1 |
-| Creator | **$25** | **$16** ($192/yr) | 70 | No | 3 | 1 |
-| Agency | **$50** | **$32** ($384/yr) | 150 | No | Unlimited | 3 |
+| Free | $0 | - | 15, watermarked, download only | 30 s | 0 | 1 |
+| Solo | $7.99 | $6.39 | 250 | 60 s | 1 | 1 |
+| Team | $19.99 | $15.99 | 700 | 90 s | 3 | 1 |
+| Business | $49.99 | $39.99 | 2,000 | 90 s | 10 | 1 |
+| Agency | $99.99 | $79.99 | 4,500 | 90 s | Unlimited | 3 (after launch) |
 
-Why these prices, and not the spec's $15/$30/$60 with $6/$12/$24 yearly:
+**Credit costs (config, shown before every action):**
 
-| | Spec (same as Ssemble) | Kivlo v1 |
-|---|---|---|
-| Monthly vs Ssemble | Same | **$3–10 cheaper** |
-| Free plan | Yes (Ssemble shows none) | Yes, no card |
-| Yearly discount | 60% | about 33–36% |
-| Profit, heavy user (all credits), no proxies | Creator yearly -$0.14, Agency yearly -$1.91 | Every plan positive (+$2.67 to +$22.75) |
+| Action | Credits |
+|---|---|
+| Render | 1 per 5 s of finished video (30 s = 6, 60 s = 12) |
+| AI-written story | 2 |
+| AI Write (title + caption + hashtags) | 1 |
+| Re-export after an edit | 50% of the render cost |
+| Blocked by moderation, failed render | 0 (auto-refund) |
 
-Kivlo is cheaper than Ssemble on monthly plans, which is how most new users start. Ssemble's yearly plans stay cheaper, but matching them would lose money on heavy users. Full math in `docs/BUDGET.md`.
+What that buys at full use: Free two 30 s videos; 60 s videos: Solo about 20, Team about 58, Business about 166, Agency about 375 videos a month.
 
-**Agency seats:** the 3 seats ship after launch; at launch Agency is more credits plus unlimited social accounts **(default)**.
+Money is not the tight limit here, **render capacity is**. See `docs/BUDGET.md` section 3.
 
-## 7. Non-goals for v1
+## 7. Tier L2 (fast-follow, ships when ready)
 
-- Hosting campaigns, holding funds, payouts, or view tracking (never).
-- Campaign discovery feed and campaign-aware presets (Phase 4).
-- Public API (after launch).
-- Browser automation (Playwright) for posting. Official APIs only.
-- A full multi-track timeline. KivloWorkspace edits one clip at a time.
-- AI chat assistant that edits by talking to it (after launch; ranked last by the founder).
-- Creator authorization program.
-- Caption translation, sports mode, YouTube channel automation.
-- Mobile app.
+- Full avatar editor (hair, face, accessories, hats, proportions, live 3D rotate/zoom).
+- Workspace story editing: Script (edit or regenerate a line), Voices per character, Cast, Scenes, scene reorder.
+- Multi-avatar casting per story character.
+- Auto-posting through official APIs, one platform at a time as approvals arrive (YouTube, X, Instagram, TikTok expected order). Review applications rewritten for the story product first (`docs/PLATFORM_APPROVALS.md`).
+- Agency seats, yearly billing polish, personalized posting times.
 
-## 8. Success metrics
+## 8. Non-goals
 
-Targets for the end of January 2027 **(default)**:
+- Marketplace of any kind (avatar store, listings, purchases).
+- Campaign discovery, hosting campaigns, holding funds, payouts.
+- Link import (YouTube/Twitch/Kick), highlight detection, face tracking, facecam layouts. Removed with the pivot.
+- Playwright or any browser automation for posting.
+- Roblox Studio, Roblox assets, or Blender in production.
+- AI-generated images, stock media, or invented marketing assets.
+- Public API, mobile app, AI chat editing.
+
+## 9. Launch reality
+
+Founder decision 2026-12-07: **no rush, launch when L1 is solid**, even if that is in 2027. Still true:
+
+- L1 is only viable if the Phase 1 render spike proves that a 60 s video renders in 10 minutes or less on 2 vCPU, under 3 GB RAM, and looks as good as the Blender output. I will know within the first build session after this PRD is approved.
+- If it fails, I say so the same day and work down the fallback ladder: cheaper lighting/toon shading → hold static shots instead of re-rendering frames → 2D layers for backgrounds → GPU burst workers (Modal) behind the same interface. No quiet quality cuts.
+- Auto-posting is blocked by platform reviews regardless, so it is L2.
+- The DMCA agent ($6) must be registered before Jan 5, 2027. **Is it done?**
+
+Suggested order (one phase per session): 0 docs → 1 render spike → 2 credits + billing → 3 story pipeline → 4 Finished + schedule + AI Write + reminders → 5 rebrand sweep → 6 avatars → 7 Workspace → 8 auto-post → 9 cleanup + hardening. Details in `docs/PLAN.md`.
+
+## 10. Risks
+
+1. **Render speed on a 2 vCPU VPS** (highest). Software-GL 3D at 1080x1920 is slow. Mitigation: the spike first, the fallback ladder, GPU burst.
+2. **Roblox IP.** The founder's current maker builds characters from real Roblox meshes, clothing and catalog accessories (it reads body shapes from a local Roblox install and fetches catalog items by ID). That is fine for a personal tool, **not for a paid product**. Kivlo rebuilds the look from our own procedural geometry. The plan format, animation list, staging rules and checker can be reused; the Roblox asset code (`rbx/`, `blender/rbx_import.py`, accessory IDs) cannot.
+3. **Render capacity, not dollars, limits growth.** One worker renders roughly 140 one-minute videos a day if the target holds. A few heavy Agency users could fill it. Mitigation: per-plan queue priority, a max-length cap per plan, GPU burst, a second worker.
+4. **Young audience, user-written stories.** Mitigation: moderation on input and output, no charge for blocked jobs, logged attempts, admin review.
+5. **Timeline.** No fixed date, but the DMCA deadline (Jan 5) and runway still matter. L1/L2 split keeps scope honest.
+6. **Platform approvals** for auto-post may take weeks. Mitigation: reminders and one-tap manual posting at launch.
+7. **TTS licensing.** The maker's default voice (edge-tts) uses an unofficial Microsoft endpoint and is not allowed for a commercial service. Kokoro (Apache-2.0, runs on our CPU) or a paid API are the options. Verify prices and terms before wiring.
+
+## 11. Success metrics (first 30 days after public launch, defaults)
 
 | Metric | Target |
 |---|---|
 | Signups | 200 |
-| Activation: exports at least 1 clip within 24 hours of signup | 40% |
+| Activation: first finished video within 24 hours of signup | 50% |
 | Paying users | 15 |
-| Highlight quality: share of suggested clips that get exported | 30% |
-| Average time from paste to first finished clip | Under 10 minutes for a 1-hour video |
-| Cost per credit | At or below $0.20 |
-| Takedown requests answered within 24 hours | 100% |
+| Videos scheduled or downloaded after render | 60% |
+| Median time from Make Video to Finished (60 s video) | 12 minutes or less |
+| Blocked-content false positives reported | Under 5% of blocks |
+| Takedowns answered within 24 hours | 100% |
 
-## 9. Build order (about 5 weeks)
+## 12. Open questions (for the founder)
 
-| Week | Deliverable |
-|---|---|
-| 1 | Landing + pricing pages. Accounts. Test YouTube downloads from the server (the proxy question). Apply for TikTok, YouTube, Meta and X API access. Register DMCA agent |
-| 2 | Import → transcript → highlights → auto-edited clips (crop + captions) |
-| 3 | KivloWorkspace: trim, layout switch, captions, presets |
-| 4 | Stripe plans + credits + watermark. Library, export. AI titles/hashtags, posting times, calendar with reminders |
-| 5 | Polish, legal pages, kill switch, error states. Beta with Discord users, then public launch |
-
-## 10. Risks
-
-1. **YouTube blocking server downloads.** Paying for proxies on every download makes most plans lose money on heavy users. Mitigation: download audio first, then only the clip sections; test in week 1.
-2. **Legal:** YouTube's terms forbid downloading. Mitigation: guardrails in 5.9 and the kill switch.
-3. **Platform approvals** (TikTok especially) may not arrive before launch. Mitigation: reminders and one-tap manual posting.
-4. **Highlight quality.** If suggestions miss, users go back to clipping by hand.
-5. **Timeline:** 5 weeks, solo with AI agents. Mitigation: the non-goals list above; cut Kick and personalized posting times first if late.
-6. **Competition:** Ssemble, Opus Clip and others already sell this loop.
-
-## 11. Open questions
-
-1. Is Kick in v1, or after launch?
-2. Free plan abuse: is email verification enough, or should a card be required?
-3. How many caption styles at launch, and which ones?
-4. Do the survey replies change the problem ranking?
-5. Should the yearly plans include bonus credits like Ssemble's?
+See the questions list at the end of `docs/STATUS.md`. The answers update this PRD before approval.

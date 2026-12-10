@@ -6,17 +6,22 @@ Version 3. Palette sampled from the brand reference (light lime, ink black, whit
 
 ## 1. Positioning
 
-- **Name:** Kivlo (KIV-loh). Run a trademark, domain, social-handle, and app-store check before investing in a logo. The name appears in unrelated products.
-- **Category:** Clipping studio for clippers: import footage, edit with an AI assistant, and find live campaigns on other platforms.
-- **Promise:** Turn long streams into clips that are ready to post, and see where the work is.
-- **Personality:** Bold, quick, and a little cheeky, but never cluttered. The brand is loud in marketing and calm inside the editor.
+> v4 copy (2026-12-07): positioning, taglines and microcopy rewritten for the story-video pivot. Colors, type and UI rules unchanged.
+
+- **Name:** Kivlo (KIV-loh). Spelling confirmed Kivlo (2026-12-07). The current logo image reads "Kilvo" and needs a corrected file. Always use the supplied logo file, never retype the wordmark.
+- **Category:** AI story video maker for short vertical video (Roblox-style, "In this town..." format).
+- **Promise:** Paste a story, get a finished video, schedule it in one click.
+- **Personality:** Bold, quick, and a little cheeky, but never cluttered. Loud in marketing, calm inside the editor.
+- **Roblox wording:** descriptive only ("Roblox-style story videos"). Never in the name, logo or headlines as a brand. Footer line on every public page: "Kivlo is not affiliated with or endorsed by Roblox Corporation."
 
 ### Taglines
 
-- **Primary:** Frame the moment.
-- **Short:** Clip smarter.
-- **Campaign feed:** Every active campaign. One clean feed.
-- **Hold until publishing ships (Phase 4):** Frame the moment. Queue the rest.
+- **Current (clips era, retire on approval):** Frame the moment.
+- **New primary (approved 2026-12-07):** Paste a story. Get a video.
+- **Alternates (unused):**
+  - Your story, on screen by lunch.
+  - Write it. Kivlo films it.
+- **CTA:** Start Free.
 
 ## 2. Reference and what to borrow
 
@@ -304,16 +309,18 @@ No logo files exist yet. This is the brief.
 ## 9. Voice and microcopy
 
 - **Tone:** direct, confident, a little playful. No hype, and no exclamation-point spam.
-- **Actions:** one to three words, such as Import VOD, Auto-Frame, Find Highlights, Browse Campaigns, Export.
-- **Framing:** focus on speed and clarity, not on friction.
+- **Actions:** one to three words, such as Make Video, Generate, Schedule, AI Write, Export.
+- **Framing:** speed and clarity, not friction.
 
 Example strings:
 
-- Empty library: "No clips yet. Import a VOD to find your first highlight."
-- Processing: "Finding the best moments. This takes a few minutes."
-- Export done: "Your clip is ready."
-- Campaign card: "Joining happens on Whop. We'll take you there."
-- Error: "That link didn't work. Check it's public and try again."
+- Empty Finished: "No videos yet. Make your first story."
+- Processing: "Building your scenes. This takes a few minutes."
+- Done: "Your video is ready."
+- Error: "That story couldn't be made. Your credits were returned."
+- Blocked: "That story can't be made. It breaks our content rules. No credits were used."
+- Cost: "This uses 12 credits. You have 238."
+- Not connected: "Not connected yet. We'll remind you to post."
 
 ## 10. Open items
 
@@ -321,5 +328,5 @@ Example strings:
 2. Create the logo files (SVG) from the brief in section 8.
 3. Verify every text and background pairing in code and fix any failures.
 4. Choose and license fonts.
-5. Decide when to introduce the "Queue the rest" tagline (after publishing ships).
+5. Get a corrected logo file that reads Kivlo (current file reads Kilvo).
 6. Mock up the dashboard, library, and campaign feed using the section 7 patterns.

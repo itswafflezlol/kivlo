@@ -14,8 +14,12 @@ The services, tools, and APIs Kivlo needs. Costs are what the founder has planne
 | GitHub | Source control | $0 | $0 |
 | Resend | Emails | $0 at first | $0 at first |
 | FFmpeg | Video editing and rendering | $0 | $0 |
-| Whisper | Transcription and captions | Usage-based | Usage-based |
-| AI API | AI clipping and analysis | Usage-based | Usage-based |
+| AI API (LLM) | Story writing, scene plans, AI Write | Usage-based | Usage-based |
+| Moderation API | Safety checks on stories and AI output | $0 (verify) | $0 (verify) |
+| TTS: Kokoro (self-hosted, default) | Narrator and character voices | $0 (CPU) | $0 (CPU) |
+| Forced alignment (self-hosted) | Word timings for captions | $0 (CPU) | $0 (CPU) |
+| Render engine (Phase 1 decides; leading: Three.js + headless Chromium + FFmpeg) | 3D story video render | $0 (CPU) | $0 (CPU) |
+| Modal (optional burst) | Extra render capacity at peak | Usage-based | Usage-based |
 
 ## AI MCP servers
 
@@ -42,7 +46,6 @@ MCP servers may be free software, but some connected services or hosted APIs cha
 - TikTok API
 - Instagram / Meta API
 - X API
-- Whop and other campaign marketplace integrations
 - OAuth for connecting social accounts
 
 ## Fixed monthly cost
@@ -58,3 +61,9 @@ MCP servers may be free software, but some connected services or hosted APIs cha
 | **Total** | **$25** | **$300** |
 
 Additional costs: Sylant VPS, video storage, AI processing, transcription, and Stripe transaction fees.
+
+## Pivot notes (2026-12-07)
+
+- Removed with the pivot: yt-dlp link import, Whisper/Deepgram source transcription, MediaPipe face tracking, Blender, campaign integrations.
+- Not allowed: edge-tts (unofficial Microsoft endpoint), OpenAI `whisper-1` (shuts down 2027-02-26), Roblox meshes/catalog assets.
+- LLM, TTS, alignment, moderation and render engine each sit behind a provider interface so they can be swapped. Verify prices on vendor pages before wiring any provider.
