@@ -21,6 +21,10 @@ const ICONS: Record<string, React.ReactNode> = {
   Editor: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M7 6.5v5l4.5-2.5L7 6.5Z" fill="currentColor" stroke="none"/></svg>,
   Calendar: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="2" y="3" width="14" height="13" rx="2"/><path d="M2 7h14M6 1v4M12 1v4"/></svg>,
   Presets: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 5h12M3 9h12M3 13h12"/><circle cx="7" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="9" r="1.6" fill="currentColor"/><circle cx="5" cy="13" r="1.6" fill="currentColor"/></svg>,
+  Research: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="5"/><path d="m12 12 4 4M5.5 8h5M8 5.5v5"/></svg>,
+  Create: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M9 2l1.5 4.5L15 8l-4.5 1.5L9 14l-1.5-4.5L3 8l4.5-1.5L9 2ZM14 12l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></svg>,
+  "AI Agents": <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="5" y="5" width="8" height="8" rx="2"/><path d="M9 1.5V5M9 13v3.5M1.5 9H5M13 9h3.5M4 2.5l1.5 1.5M14 2.5l-1.5 1.5M4 15.5 5.5 14M14 15.5 12.5 14"/></svg>,
+  Tools: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M11.7 3.3a4 4 0 0 0-5 5L2 13l3 3 4.7-4.7a4 4 0 0 0 5-5l-2.7 2.7-2-.7-.7-2 2.5-3Z"/></svg>,
   Notifications: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M9 2a4.5 4.5 0 0 0-4.5 4.5V9L3 12h12l-1.5-3V6.5A4.5 4.5 0 0 0 9 2Z"/><path d="M7 14.5a2 2 0 0 0 4 0"/></svg>,
   Billing: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="2" y="4" width="14" height="11" rx="2"/><path d="M2 8h14"/></svg>,
   Settings: <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="9" cy="9" r="2.5"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M14.3 3.7l-1.4 1.4M5.1 12.9l-1.4 1.4"/></svg>,
@@ -37,7 +41,11 @@ const NAV = [
   { href: "/app", label: "Dashboard", exact: true },
   { href: "/app/projects", label: "Projects" },
   { href: "/app/library", label: "Library" },
+  { href: "/app/research", label: "Research" },
+  { href: "/app/create", label: "Create" },
   { href: latestEdit, label: "Editor", match: "/app/clips" },
+  { href: "/app/agents", label: "AI Agents" },
+  { href: "/app/tools", label: "Tools" },
   { href: "/app/calendar", label: "Calendar" },
   { href: "/app/presets", label: "Presets" },
 ];
@@ -51,6 +59,10 @@ const TITLES: [RegExp, string][] = [
   [/^\/app\/?$/, "Dashboard"],
   [/^\/app\/projects/, "Projects"],
   [/^\/app\/clips/, "Editor"],
+  [/^\/app\/research/, "Research"],
+  [/^\/app\/create/, "Create"],
+  [/^\/app\/agents/, "AI Agents"],
+  [/^\/app\/tools/, "Tools"],
   [/^\/app\/library/, "Library"],
   [/^\/app\/calendar/, "Calendar"],
   [/^\/app\/presets/, "Presets"],
@@ -149,7 +161,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0"><path d="M9 3v12M3 9h12"/></svg>
           <span aria-hidden={!expanded} className={`overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-200 ${expanded ? "max-w-[130px] opacity-100" : "max-w-0 opacity-0"}`}>New import</span>
         </button>
-        <nav aria-label="Primary" className={`relative flex flex-col ${expanded ? "items-stretch px-3" : "items-center"}`} style={{ gap: ITEM_GAP }}>
+        <nav aria-label="Primary" className={`relative flex min-h-0 flex-1 flex-col overflow-y-auto ${expanded ? "items-stretch px-3" : "items-center"}`} style={{ gap: ITEM_GAP }}>
           <span aria-hidden className="absolute -left-3 top-0 h-6 w-1 rounded-full bg-lime transition-all duration-200 ease-out"
             style={{ transform: `translateY(${NAV.findIndex(isActive) >= 0 ? NAV.findIndex(isActive) * STRIDE + 11 : 0}px)`, opacity: NAV.findIndex(isActive) >= 0 ? 1 : 0 }} />
           {NAV.map((n, i) => railItem(n, i))}
@@ -228,6 +240,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </header>
+        <nav aria-label="Sections" className="flex gap-2 overflow-x-auto px-4 pb-2 md:hidden">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href} className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold ring-1 ring-line ${isActive(n) ? "bg-ink text-white dark:bg-[#202020]" : "bg-surface text-slate"}`}>{n.label}</Link>
+          ))}
+        </nav>
         <main className="px-4 pb-28 pt-2 md:px-7 md:pb-8">{children}</main>
       </div>
 

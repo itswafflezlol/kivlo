@@ -11,6 +11,7 @@ import ExamplesClips from "@/components/ExamplesClips";
 import TransformShowcase from "@/components/TransformShowcase";
 import ClipWall from "@/components/ClipWall";
 import DashboardShowcase from "@/components/DashboardShowcase";
+import NicheAgentSection from "@/components/NicheAgentSection";
 import Reveal from "@/components/Reveal";
 import ArrowPill from "@/components/ArrowPill";
 
@@ -51,6 +52,7 @@ export default function Home() {
         <TransformShowcase />
         <FeaturesBento />
         <HowItWorks />
+        <NicheAgentSection />
 
         {/* Examples */}
         <section className="pb-24">

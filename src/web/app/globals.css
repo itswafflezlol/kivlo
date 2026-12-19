@@ -92,6 +92,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background: var(--paper);
   color: var(--fg);
   font-family: var(--font-body), -apple-system, system-ui, "Segoe UI",

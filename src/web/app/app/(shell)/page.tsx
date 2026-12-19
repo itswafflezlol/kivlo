@@ -10,6 +10,7 @@ import { apiEnabled, getMe, getProjects, type Me, type ApiProject } from "@/lib/
 import { useSession } from "@/lib/session";
 import { PlatformGlyph, Select, fmtLen, fmtTime, statusChip } from "@/components/app/ui";
 import ImportModal from "@/components/app/ImportModal";
+import { compact, nicheScore, niches } from "@/lib/research";
 import { parseVideoLink } from "@/lib/linkParse";
 
 function Ring({ value, color, label }: { value: number; color: string; label: string }) {
@@ -184,6 +185,30 @@ function Dash() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* niche-to-video workflow */}
+        <section aria-labelledby="ntv">
+          <div className="mb-3 flex items-center justify-between">
+            <h3 id="ntv" className="font-heading text-xl font-bold">Research → create → clip</h3>
+            <Link href="/app/research" className="text-xs font-medium text-slate hover:text-fg">Open research</Link>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {[...niches].sort((a, b) => nicheScore(b) - nicheScore(a)).slice(0, 2).map((n) => (
+              <Link key={n.id} href={`/app/create?niche=${n.id}`} className="group rounded-[24px] bg-surface p-5 ring-1 ring-line transition-transform hover:-translate-y-0.5">
+                <div className="flex items-center justify-between"><p className="text-xs font-semibold uppercase tracking-wide text-lime-deep">Rising niche</p><span className="rounded-full bg-lime-soft px-2.5 py-1 font-mono text-xs font-bold text-lime-deep">+{n.growth}%</span></div>
+                <h4 className="mt-3 font-heading text-lg font-bold">{n.name}</h4>
+                <p className="mt-1 line-clamp-2 text-sm text-slate">{n.why}</p>
+                <div className="mt-4 flex items-center justify-between text-xs text-slate"><span>{compact(n.views)} tracked views</span><span className="font-bold text-fg group-hover:text-lime-deep">Generate →</span></div>
+              </Link>
+            ))}
+            <Link href="/app/agents" className="rounded-[24px] bg-ink p-5 text-white ring-1 ring-line transition-transform hover:-translate-y-0.5 dark:bg-[#202020]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-lime">AI agents</p>
+              <h4 className="mt-3 font-heading text-lg font-bold">Automate the whole workflow</h4>
+              <p className="mt-1 text-sm text-[#A1A5A0]">Ask for research, scripts, clips, captions and a posting plan in plain English.</p>
+              <div className="mt-4 rounded-2xl bg-white/8 p-3 font-mono text-xs text-lime">“Find a niche, write 3 hooks, and plan 5 clips.”</div>
+            </Link>
           </div>
         </section>
 

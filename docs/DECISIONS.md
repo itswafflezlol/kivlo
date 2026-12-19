@@ -78,3 +78,5 @@ Format: `YYYY-MM-DD: decision. Why.`
 - 2026-12-07: TEMPOREX "Numbers" stays out of the product. Checked: it is a commercial release (℗ 2017 NBI, about 166M Spotify plays), not copyright free; giving credit is not a license. Launch videos use narration + SFX only until owned or properly licensed music exists.
 - 2026-12-08: Render engine confirmed: Three.js + headless Chromium (SwiftShader software GL) + WebCodecs H.264 -> FFmpeg mux, replacing Blender permanently. Spike: 20.4 s video in ~130 s (~6.4 s per video-second, ~0.5 GB RSS) on the dev PC; VPS numbers still to be measured in Phase 2. PNG-frame path rejected (8.0 s/vs, 1.5 GB). Details in docs/RENDER_ENGINE.md.
 - 2026-12-08: Story plan schema lives in src/shared/storyPlan.ts (Zod); port of the old maker's beats/place/do/words/shots format.
+
+- 2026-12-19: Nych-inspired capability expansion approved explicitly by founder for the clipping app. Public Nych marketing was inspected only; Kivlo implements original research/create/agents/tools surfaces as static local demos until API/worker providers are configured. See docs/NYCH_FEATURE_MAP.md.

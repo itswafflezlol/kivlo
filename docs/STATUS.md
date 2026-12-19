@@ -1,6 +1,6 @@
 # Status
 
-Last updated 2026-12-08 (Phase 1 done, render engine spiked).
+Last updated 2026-12-19 (Nych-inspired web feature pass).
 
 ## Done
 - Phase 0 docs drafted: `docs/PRD.md` v2, `docs/SCREENS.md` v2, `docs/BUDGET.md` v2 (unit cost + capacity + margins), `docs/PLAN.md` v2, BRANDING positioning/taglines/microcopy (v4 copy), TECH_STACK pivot notes, README, CLAUDE.md, DECISIONS lines.
@@ -9,10 +9,10 @@ Last updated 2026-12-08 (Phase 1 done, render engine spiked).
 - Phase 1 render spike: Three.js + headless Chromium (SwiftShader, no GPU) + WebCodecs H.264 -> FFmpeg mux. 20.4 s test video in ~130 s (6.4 s per video-second, ~0.5 GB peak). Engine decision confirmed; details and gotchas in `docs/RENDER_ENGINE.md`. Plan schema in `src/shared/storyPlan.ts`.
 
 ## In progress
-- Nothing. Phase 1 closed.
+- Nych-inspired static product surfaces added in `src/web`: Research, Create, AI Agents/MCP and Tools, plus dashboard and marketing integration. They are original local demos; real generation/MCP/transcription/downloading still needs the API/worker and provider keys.
 
 ## Next
-- Phase 2 (new session): Docker worker image + VPS measurement (target: confirm the ~385 s/60 s-video extrapolation on 2 vCPU / 4 GB), then the story-script parser (old maker's scripts as samples).
+- Deploy this static feature pass to Vercel, then return to Phase 2: Docker worker image + VPS measurement (target: confirm the ~385 s/60 s-video extrapolation on 2 vCPU / 4 GB), then the story-script parser (old maker's scripts as samples).
 
 ## Answered 2026-12-07
 - Launch: no fixed date, launch when L1 is solid.

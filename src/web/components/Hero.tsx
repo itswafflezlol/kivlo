@@ -243,7 +243,7 @@ export default function Hero() {
 
         <div className="relative z-20">
           <h1 className="hero-in mx-auto w-fit max-w-full text-balance font-display text-[40px] font-semibold leading-[1.08] text-ink sm:text-6xl lg:text-[56px] xl:text-[64px]">
-            Turn long{" "}
+            Turn ideas +{" "}
             <HoverPlay
               live
               poster={asset("/videos/thumbs/kai-museum-face.jpg")}
@@ -253,7 +253,7 @@ export default function Hero() {
             />{" "}
             streams
             <br />
-            into clips{" "}
+            into videos{" "}
             <HoverPlay
               live
               poster={asset("/videos/wall/speed-roblox-1.jpg")}
@@ -267,8 +267,8 @@ export default function Hero() {
             className="hero-in mx-auto mt-6 max-w-xl text-balance text-lg leading-relaxed text-slate"
             style={{ "--hero-delay": "120ms" } as React.CSSProperties}
           >
-            Paste a YouTube or Twitch link. Kivlo finds the best moments, crops
-            them to vertical, and adds captions.
+            Research a niche, paste a story or import a video. Kivlo writes,
+            generates, clips, captions and helps schedule the result.
           </p>
           <div
             className="hero-in mt-8"

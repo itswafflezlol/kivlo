@@ -20,7 +20,9 @@ export const plans: Plan[] = [
     yearlyTotal: 0,
     credits: 3,
     features: [
-      "Up to 1 hour of video a month",
+      "Up to 1 hour of source video a month",
+      "Research dashboard preview",
+      "Prompt writer + story generation demo",
       "Highlights, crop, captions",
       "KivloWorkspace editor",
       "Kivlo watermark",
@@ -37,7 +39,10 @@ export const plans: Plan[] = [
     yearlyTotal: 96,
     credits: 30,
     features: [
-      "Up to 10 hours of video a month",
+      "Up to 10 hours of source video a month",
+      "Full niche research dashboard",
+      "AI image/video production planning",
+      "Transcript cleaner + hook writer",
       "No watermark",
       "Presets",
       "Titles, hashtags, posting times",
@@ -55,8 +60,10 @@ export const plans: Plan[] = [
     yearlyTotal: 192,
     credits: 70,
     features: [
-      "Up to 23 hours of video a month",
+      "Up to 23 hours of source video a month",
       "Everything in Pro",
+      "AI agents and MCP workflow access",
+      "Caption remover and downloader workflow",
       "3 social accounts",
     ],
     cta: "Choose Creator",
@@ -71,8 +78,9 @@ export const plans: Plan[] = [
     yearlyTotal: 384,
     credits: 150,
     features: [
-      "Up to 50 hours of video a month",
+      "Up to 50 hours of source video a month",
       "Everything in Creator",
+      "Highest-volume AI generation credits",
       "Unlimited social accounts",
       "3 team seats (coming soon)",
     ],
@@ -82,4 +90,4 @@ export const plans: Plan[] = [
 ];
 
 export const pricingFootnote =
-  "*Auto-posting turns on platform by platform as each one approves Kivlo. Until then, Kivlo reminds you and you post in one tap. 1 credit = up to 20 minutes of video.";
+  "*Auto-posting turns on platform by platform as each one approves Kivlo. Until then, Kivlo reminds you and you post in one tap. 1 credit = up to 20 minutes of source video; AI image/video generation uses additional credits based on the selected engine. Credit top-ups can be offered separately once billing is connected.";
